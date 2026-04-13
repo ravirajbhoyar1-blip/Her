@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+        h1 { color: #d81b60; font-size: 3rem; }
+        p { color: #880e4f; font-size: 1.2rem; line-height: 1.6; }
+        .cake { font-size: 5rem; margin: 20px 0; transition: transform 0.3s; }
+        .btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #ad1457; transform: scale(1.05); }
+        #confetti-canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="cake" id="cake">🎂</div>
+        <h1>Happy Birthday, [Name]!</h1>
+        <p>Wishing you a day filled with happiness and a year filled with joy. <br> 
+           You make the world a better place just by being in it!</p>
+        <button class="btn" onclick="celebrate()">Make a Wish!</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function celebrate() {
+            // Change the cake to a celebration emoji
+            document.getElementById('cake').innerText = '✨🎁✨';
+            
+            // Fire confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
